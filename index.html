@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="출퇴근 기록"><meta name="theme-color" content="#111318">
+<title>출퇴근 기록</title>
+<style>
+:root{color-scheme:dark;--bg:#111318;--panel:#1b1f27;--line:#2d333d;--muted:#a4aab7;--ink:#f4f6fa}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo',sans-serif;-webkit-tap-highlight-color:transparent}main{width:min(100%,480px);margin:auto;padding:calc(24px + env(safe-area-inset-top)) 20px calc(24px + env(safe-area-inset-bottom))}header{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px}h1{font-size:24px;letter-spacing:-1px;margin:0}.tag{font-size:11px;font-weight:700;color:#a5e3b9;background:#1b3026;padding:7px 10px;border-radius:20px}.clock{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:25px 16px;text-align:center;margin-bottom:25px}.date{color:#b3b9c6;font-size:15px;font-weight:600}.time{font:700 clamp(38px,11vw,54px)/1.3 ui-monospace,Menlo,monospace;letter-spacing:-3px;margin:7px 0 0;font-variant-numeric:tabular-nums}.zone{color:#9098a7;font-size:11px;letter-spacing:2px;margin-top:7px}h2{font-size:12px;font-weight:700;color:var(--muted);letter-spacing:1px;margin:0 0 11px 3px}.actions{display:grid;gap:12px}.action{display:flex;align-items:center;width:100%;border:1px solid var(--line);border-radius:19px;background:var(--panel);color:var(--ink);padding:19px 16px;min-height:102px;text-align:left;cursor:pointer;transition:transform .15s,background .15s;touch-action:manipulation}.action:active{transform:scale(.975);background:#272d37}.action:focus-visible{outline:2px solid #a9c8ff;outline-offset:3px}.icon{display:grid;place-items:center;width:48px;height:48px;flex:none;border-radius:14px;margin-right:14px}.icon svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.in .icon{color:#64dfa7;background:#18382c}.normal .icon{color:#91b6ff;background:#253653}.extra .icon{color:#ffc17a;background:#403021}.name{font-size:19px;font-weight:750;letter-spacing:-.5px}.sub{display:block;margin-top:5px;color:var(--muted);font-size:12px}.target{font:700 clamp(24px,7vw,31px)/1 ui-monospace,Menlo,monospace;margin-left:auto;padding-left:8px;letter-spacing:-1.5px}.in .target{color:#64dfa7}.normal .target{color:#91b6ff}.extra .target{color:#ffc17a}.status{margin-top:20px;border:1px solid var(--line);border-radius:16px;padding:15px 16px;background:var(--panel);min-height:78px}.status b{font-size:13px}.status p{font-size:12px;color:var(--muted);line-height:1.65;margin:7px 0 0}footer{text-align:center;color:#888f9c;font-size:11px;line-height:1.7;margin-top:21px}details{margin-top:14px;font-size:12px;color:var(--muted);line-height:1.7}summary{cursor:pointer;color:#b5bdca} @media(prefers-reduced-motion:reduce){*{transition:none!important}} 
+</style>
+</head>
+<body><main>
+<header><h1>출퇴근 기록</h1><span class="tag">NAVER 연동용</span></header>
+<section class="clock" aria-label="한국 현재 날짜와 시간"><div id="date" class="date">—</div><div id="time" class="time">--:--:--</div><div class="zone">KST · SEOUL</div></section>
+<h2>근무 기록</h2>
+<div class="actions">
+<button type="button" class="action in" data-title="08:30" data-label="출근"><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 17l5-5-5-5M15 12H3M14 3h5a2 2 0 012 2v14a2 2 0 01-2 2h-5"/></svg></span><span class="name">출근<span class="sub">근무 시작</span></span><span class="target">08:30</span></button>
+<button type="button" class="action normal" data-title="17:30" data-label="정시퇴근"><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 7l5 5-5 5M20 12H8M10 3H5a2 2 0 00-2 2v14a2 2 0 002 2h5"/></svg></span><span class="name">정시퇴근<span class="sub">일반 근무 종료</span></span><span class="target">17:30</span></button>
+<button type="button" class="action extra" data-title="20:00" data-label="잔업퇴근"><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="name">잔업퇴근<span class="sub">연장 근무 종료</span></span><span class="target">20:00</span></button>
+</div>
+<section class="status" role="status" aria-live="polite"><b id="statusTitle">등록 준비</b><p id="statusText">버튼을 누르면 아이폰 단축어를 실행합니다. 실제 저장 여부는 단축어 또는 네이버 캘린더에서 확인하세요.</p></section>
+<details><summary>연동 안내</summary>아이폰에 네이버 CalDAV 계정을 연결하고 이름이 ‘출퇴근등록’인 단축어를 만들어야 합니다. 단축어 입력은 일정 제목(08:30, 17:30, 20:00)입니다. 오늘 날짜를 기준으로 종일 일정을 저장하도록 설정하세요. 웹앱은 네이버 계정이나 암호를 수집하지 않습니다.</details>
+<footer>당일 날짜 자동 적용 · 고정 시간 기록<br>일정 중복 방지는 단축어에서 처리</footer>
+</main>
+<script>
+'use strict';
+const tz='Asia/Seoul';
+const dateFormat=new Intl.DateTimeFormat('ko-KR',{timeZone:tz,year:'numeric',month:'long',day:'numeric',weekday:'long'});
+const clockFormat=new Intl.DateTimeFormat('en-GB',{timeZone:tz,hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});
+function tick(){const now=new Date();document.getElementById('date').textContent=dateFormat.format(now);document.getElementById('time').textContent=clockFormat.format(now)}
+tick();setInterval(tick,1000);document.addEventListener('visibilitychange',tick);
+let lastLaunch=0;
+for(const button of document.querySelectorAll('.action'))button.addEventListener('click',()=>{
+ const now=Date.now();if(now-lastLaunch<1200)return;lastLaunch=now;
+ const title=button.dataset.title,label=button.dataset.label;
+ const url='shortcuts://run-shortcut?name='+encodeURIComponent('출퇴근등록')+'&input=text&text='+encodeURIComponent(title);
+ document.getElementById('statusTitle').textContent=label+' '+title+' 실행 요청';
+ document.getElementById('statusText').textContent='단축어가 열리면 등록 결과를 확인하세요. 이 화면의 실행 요청은 캘린더 저장 완료를 의미하지 않습니다.';
+ window.location.href=url;
+});
+</script></body></html>
